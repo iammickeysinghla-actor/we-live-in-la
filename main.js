@@ -226,6 +226,20 @@
   var STEP = 9; /* vh of scroll per frame */
   var sizeReel = function () { reel.style.setProperty('--n', items.length); reel.style.setProperty('--step', STEP + 'vh'); };
   sizeReel();
+  /* pull the deck up under the intro so there is no dead space before the first frame */
+  var fitGap = function () {
+    var st = reel.firstElementChild, sh = st.offsetHeight, off = 1e9, ok = true;
+    cards.slice(0, 4).forEach(function (c, i) {
+      var h = c.offsetHeight, w = c.offsetWidth; if (h < 20) { ok = false; return; }
+      var k = Math.min(i, 3), sc = 1 - k * .045, ty = k * 16, rot = k * 2.2 * Math.PI / 180;
+      var half = (h * sc) / 2 + (w * sc * Math.sin(rot)) / 2;
+      off = Math.min(off, sh * .46 + ty - half);
+    });
+    if (!ok) return;
+    reel.style.marginTop = (-Math.max(0, off - 26)) + 'px';
+  };
+  cards.forEach(function (c) { c.firstChild.addEventListener('load', fitGap); });
+  window.addEventListener('resize', fitGap); window.addEventListener('load', fitGap); fitGap();
   var rN = $('#reelN'), rC = $('#reelC'), rB = $('#reelBar'), lastIdx = -1;
   var dealCards = function () {
     if (reduce) return;
