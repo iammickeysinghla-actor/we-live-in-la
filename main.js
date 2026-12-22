@@ -3,7 +3,8 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = document.documentElement.classList.contains('rm');
+  var touch = window.matchMedia('(hover: none)').matches;   /* phones and tablets have no hover, so in-view stands in for it */
 
   /* ---------- lazy videos: load near view, play only when visible ---------- */
   var live = [];            /* videos near the viewport right now */
@@ -50,6 +51,25 @@
   };
   $$('video[data-src]').forEach(watch);
 
+  /* ---------- hover effects, as in-view effects on touch screens ---------- */
+  var glitch = function () {
+    var t = $('.title'); if (!t) return;
+    t.classList.remove('hot'); void t.offsetWidth; t.classList.add('hot');
+    setTimeout(function () { t.classList.remove('hot'); }, 700);
+  };
+  var midband = function (els) {
+    var o = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle('hot', e.isIntersecting); });
+    }, { rootMargin: '-42% 0px -42% 0px' });
+    els.forEach(function (el) { o.observe(el); });
+  };
+  if (touch) {
+    setTimeout(glitch, 1500);
+    var ttl = $('.title'); if (ttl) ttl.addEventListener('click', glitch);
+    var rcp = $('.receipt'); if (rcp) rcp.addEventListener('click', function () { rcp.classList.toggle('hot'); });
+    midband($$('.words span'));
+  }
+
   /* ---------- reveal on scroll ---------- */
   var rio = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); rio.unobserve(e.target); } });
@@ -72,17 +92,6 @@
   };
   once($('#news'));
   once($('#mid'));
-
-  /* $5K count up */
-  once($('#ask'), function () {
-    var f = $('#five'); if (!f || reduce) return;
-    var t0 = performance.now(), to = 5;
-    (function step(t) {
-      var k = clamp((t - t0) / 1100, 0, 1), n = Math.round(to * (1 - Math.pow(1 - k, 3)));
-      f.textContent = '$' + n + 'K';
-      if (k < 1) requestAnimationFrame(step);
-    })(t0);
-  });
 
   /* ---------- order tracker ---------- */
   var stat = $('#stat'), statBox = $('.bar-status'), fill = $('#routeFill');
@@ -147,6 +156,16 @@
     }
     setStat(s);
 
+    /* touch: the card nearest the middle of the route stands in for hover */
+    if (touch && pinned()) {
+      var bi = -1, bdx = 1e9;
+      if (inHands) handCards.forEach(function (c, i) {
+        var r = c.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - window.innerWidth / 2);
+        if (d < bdx) { bdx = d; bi = i; }
+      });
+      handCards.forEach(function (c, i) { c.classList.toggle('hot', i === bi); });
+    }
+
     /* route fill: grows through the hands, then stays full */
     var f = hr.top > vh ? 0 : (hr.bottom < vh * .5 ? 1 : p);
     fill.style.width = (f * 100).toFixed(2) + '%';
@@ -187,6 +206,7 @@
     mas.appendChild(b);
   });
   var tiles = $$('.tile', mas);
+  if (touch) midband(tiles);
   var refresh = function () { tiles.forEach(function (t, i) { t.dataset.i = ''; }); var v = tiles.filter(function (t) { return !t.classList.contains('gone'); }); v.forEach(function (t, i) { t.dataset.i = (i < 9 ? '0' : '') + (i + 1) + ' / ' + v.length; }); return v; };
   var visible = refresh();
   $$('.tabs button').forEach(function (btn) {

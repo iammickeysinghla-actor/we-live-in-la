@@ -63,7 +63,7 @@ section{position:relative}
 .title .t1,.title .t2{animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
 .title .t2{animation-delay:.15s}
 @keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
-.title:hover [data-t]{animation:glitch .5s steps(2) 1}
+.title:hover [data-t],.title.hot [data-t]{animation:glitch .5s steps(2) 1}
 @keyframes glitch{0%{text-shadow:6px 0 var(--red),-6px 0 var(--opal);transform:translateX(2px)}50%{text-shadow:-5px 0 var(--red),5px 0 var(--opal);transform:translateX(-3px)}100%{text-shadow:none;transform:none}}
 .tag-line{font-family:var(--H);font-weight:800;font-size:clamp(26px,3.4vw,48px);line-height:1.02;text-transform:uppercase;margin-top:34px;animation:rise 1s .5s both}
 .by{font-family:var(--M);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--b70);margin-top:28px}
@@ -73,7 +73,7 @@ section{position:relative}
 
 /* receipt */
 .receipt{position:absolute;z-index:4;right:max(32px,calc((100% - 1280px)/2));top:50%;width:min(360px,38vw);transform:translateY(-46%) rotate(3deg);transition:transform .5s cubic-bezier(.2,.8,.2,1);animation:print 2.2s .4s cubic-bezier(.3,.7,.2,1) both}
-.receipt:hover{transform:translateY(-46%) rotate(0)}
+.receipt:hover,.receipt.hot{transform:translateY(-46%) rotate(0)}
 @keyframes print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
 .rc-body{background:var(--bone);color:var(--bg);padding:34px 30px 40px;font-family:var(--T);font-size:17px;position:relative;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;padding-bottom:50px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
 .receipt h2{font-family:var(--H);font-size:34px;text-align:center;line-height:1;letter-spacing:.02em}
@@ -122,7 +122,7 @@ section{position:relative}
 .hand{flex:0 0 auto;width:calc(var(--h)*.8);position:relative;z-index:3}
 .hand .frame{position:relative;height:var(--h);width:100%;background:#000;box-shadow:0 30px 70px rgba(0,0,0,.6);transform:rotate(-1.4deg);transition:transform .5s}
 .hand:nth-of-type(even) .frame{transform:rotate(1.6deg)}
-.hand .frame:hover{transform:rotate(0) scale(1.02)}
+.hand .frame:hover,.hand.hot .frame{transform:rotate(0) scale(1.02)}
 .hand video{width:100%;height:100%;object-fit:cover;filter:contrast(1.08) saturate(.92)}
 .hand .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,16,8,.9),transparent 45%);pointer-events:none}
 .frame .tape{width:110px;top:-14px;margin-left:-55px}
@@ -173,7 +173,7 @@ section{position:relative}
 .tone{padding:110px 0 140px;background:var(--bg2)}
 .words{display:flex;flex-direction:column;margin-bottom:60px}
 .words span{text-transform:uppercase;font-family:var(--H);font-weight:900;font-size:clamp(64px,13vw,210px);line-height:.84;color:transparent;-webkit-text-stroke:2px var(--bone);transition:.4s;cursor:default}
-.words span:hover{color:var(--lime);-webkit-text-stroke-color:var(--lime)}
+.words span:hover,.words span.hot{color:var(--lime);-webkit-text-stroke-color:var(--lime)}
 .words span:nth-child(2){margin-left:5vw}.words span:nth-child(3){margin-left:10vw}
 .tone-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;border-top:1px solid var(--b15);padding-top:30px}
 .tone-grid p:last-child{margin-top:8px;font-size:20px}
@@ -188,9 +188,9 @@ section{position:relative}
 .masonry{columns:4 260px;column-gap:14px}
 .tile{break-inside:avoid;margin-bottom:14px;position:relative;overflow:hidden;cursor:zoom-in;background:#000;border:0;padding:0;display:block;width:100%}
 .tile img,.tile video{width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .4s;filter:saturate(.85) contrast(1.05) brightness(.88)}
-.tile:hover img,.tile:hover video{transform:scale(1.07);filter:saturate(1.1) contrast(1.1) brightness(1)}
+.tile:hover img,.tile:hover video,.tile.hot img,.tile.hot video{transform:scale(1.07);filter:saturate(1.1) contrast(1.1) brightness(1)}
 .tile::after{content:attr(data-i);position:absolute;left:10px;bottom:8px;font-family:var(--M);font-size:11px;letter-spacing:.14em;color:var(--lime);opacity:0;transition:.3s;text-shadow:0 1px 4px #000}
-.tile:hover::after{opacity:1}
+.tile:hover::after,.tile.hot::after{opacity:1}
 .tile.gone{display:none}
 
 /* lightbox */
@@ -213,20 +213,10 @@ section{position:relative}
 .ticket li{padding:6px 0;border-bottom:1px dashed #0E100833}
 
 /* ---------- ask ---------- */
-.ask{padding:90px 0 140px}
-.ask-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:56px;align-items:start}
-.five{font-family:var(--H);font-weight:900;font-size:clamp(130px,17vw,260px);line-height:.8;color:var(--lime);margin-bottom:24px}
-.union{margin-top:26px;font-size:16px;color:var(--b70);border-left:3px solid var(--red);padding-left:16px}
-.union b{font-family:var(--M);color:var(--lime);letter-spacing:.06em}
-.paper{background:var(--bone);color:var(--bg);padding:44px 30px 30px;font-family:var(--T);position:relative;transform:rotate(1.4deg);box-shadow:0 24px 50px rgba(0,0,0,.5)}
-.paper h3{font-family:var(--H);font-weight:900;font-size:36px;text-align:center;line-height:1}
-.paper table{width:100%;font-size:16px;margin-top:6px;border-collapse:collapse}
-.paper td{padding:5px 0}.paper td:last-child{text-align:right}
-.paper .total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--bg);margin-top:12px;padding-top:12px}
-.paper .total b{font-family:var(--H);font-size:44px;font-weight:900}
-.team{list-style:none}
+.ask{padding:90px 0 120px}
+.team{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:0 64px}
 .team li{padding:18px 0;border-bottom:1px solid var(--b15)}
-.team b{font-family:var(--H);font-weight:800;font-size:38px;line-height:1;display:block;margin-top:4px}
+.team b{font-family:var(--H);font-weight:800;font-size:clamp(40px,4.4vw,64px);line-height:1;display:block;margin-top:4px}
 .team i{font-style:normal;font-family:var(--M);font-size:12px;color:var(--b70);letter-spacing:.08em}
 .team li.open b{color:var(--red);font-size:34px}
 .team li.open{border:2px dashed var(--red);padding:16px 18px;margin-top:16px;border-bottom-width:2px}
@@ -278,14 +268,13 @@ section{position:relative}
 .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
 .reveal.on{opacity:1;transform:none}
 .ticket.reveal.on{transform:rotate(-1.2deg)}.ticket.reveal.on:nth-child(2){transform:rotate(1deg)}.ticket.reveal.on:nth-child(3){transform:rotate(-.6deg)}
-.paper.reveal.on{transform:rotate(1.4deg)}
 
 /* ---------- small screens + motion preferences ---------- */
 @media (max-width:1000px){
   .bar{padding:0 18px;gap:12px}.bar-nav a:not(.pill){display:none}
   .bar-status{margin-left:auto}.bar-status .lbl,.bar-status .sep{display:none}
   .receipt{position:relative;right:auto;top:auto;transform:rotate(2deg);width:min(330px,78vw);margin:40px auto 0}
-  .receipt:hover{transform:rotate(0)}
+  .receipt:hover,.receipt.hot{transform:rotate(0)}
   .hero{flex-direction:column;justify-content:flex-end;align-items:stretch}
   .hero-inner{padding:0 24px}
   .film .prose{columns:1}
@@ -298,9 +287,9 @@ section{position:relative}
   .hands-head{left:20px;right:20px;top:calc(var(--bar) + 16px)}
   .hands-head .eyebrow{font-size:11px;letter-spacing:.14em;white-space:nowrap}.hands-head .eyebrow::after{display:none}
   .hint{font-size:10px;letter-spacing:.14em;white-space:nowrap}
-  .track{--h:min(50svh,98vw);padding:calc(var(--bar) + 64px) 10vw 0 10vw}
-  .line{top:calc(var(--bar) + 64px + var(--h) + 104px)}
-  .bag{top:calc(var(--bar) + 64px + var(--h) + 104px - 94px)}
+  .track{--h:min(50svh,98vw);--top:calc(var(--bar) + 12svh);padding:var(--top) 10vw 0 10vw}
+  .line{top:calc(var(--top) + var(--h) + 104px)}
+  .bag{top:calc(var(--top) + var(--h) + 104px - 94px)}
   .bag svg{width:76px;height:auto}
   .hand .frame{box-shadow:0 20px 44px rgba(0,0,0,.6)}
   .who{padding:0 18px 18px}
@@ -308,17 +297,20 @@ section{position:relative}
   .who .v{font-size:14px;max-width:26ch}
   .chit{width:200px;margin:0 28px;margin-top:calc(var(--h) + 58px);padding:16px 18px 18px}
   .chit b{font-size:32px}
+  .film{padding:90px 0 60px}.support{padding:80px 0}.statement{padding:80px 0 70px}.tone{padding:70px 0 70px}
+  .wall{padding:80px 0}.plan{padding:80px 0 50px}.plan h2{margin-bottom:36px}.ask{padding:50px 0 80px}
+  .news{padding:70px 0}.close{padding:80px 0}.mid{height:60svh;min-height:380px}
+  .team{grid-template-columns:1fr}.team b{font-size:42px}
   .quote p{font-size:9.4vw}
   .bar-nav .pill{white-space:nowrap;padding:7px 10px;font-size:11px}
   .quote{height:70svh}
 }
-@media (prefers-reduced-motion:reduce){
-  *{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
-  .hands{height:auto;padding:90px 0}.hands-stage{position:static;height:auto;display:block}
-  .hands-head{position:static;margin-bottom:30px;padding:0 20px}.track{display:block;padding:0 20px;transform:none!important}
-  .line,.bag{display:none}.hand{width:min(420px,100%);margin:0 auto}.hand .frame{height:auto;aspect-ratio:4/5}.chit{margin:-18px auto 40px;transform:rotate(-2deg)}
-  .reveal{opacity:1;transform:none}.news-title span,.news-city,.live{opacity:1;transform:none}
-}
+/* reduced motion: set on <html> by a tiny script in the head (add ?motion=on to the URL to preview with motion) */
+html.rm *{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
+html.rm .hands{height:auto;padding:90px 0}html.rm .hands-stage{position:static;height:auto;display:block}
+html.rm .hands-head{position:static;margin-bottom:30px;padding:0 20px}html.rm .track{display:block;padding:0 20px;transform:none!important}
+html.rm .line,html.rm .bag{display:none}html.rm .hand{width:min(420px,100%);margin:0 auto}html.rm .hand .frame{height:auto;aspect-ratio:4/5}html.rm .chit{margin:-18px auto 40px;transform:rotate(-2deg)}
+html.rm .reveal{opacity:1;transform:none}html.rm .news-title span,html.rm .news-city,html.rm .live{opacity:1;transform:none}
 
 /* shown only when the phone refuses to autoplay video */
 .tap-play{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:950;background:var(--lime);color:var(--bg);border:0;padding:12px 18px;font-family:var(--M);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.5);cursor:pointer}
