@@ -320,3 +320,4 @@ html.rm .reveal{opacity:1;transform:none}html.rm .news-title span,html.rm .news-
 
 /* shown only when the phone refuses to autoplay video */
 .tap-play{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);z-index:950;background:var(--lime);color:var(--bg);border:0;padding:12px 18px;font-family:var(--M);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.5);cursor:pointer}
+.iii{display:inline-flex;gap:.16em;vertical-align:baseline;margin-left:.04em}.iii i{display:block;width:.11em;height:.72em;background:currentColor}
