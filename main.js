@@ -213,43 +213,38 @@
   var items = [];
   /* interleave so the wall mixes faces and streets */
   for (var i = 0; i < 12; i++) { items.push({ k: people[i], c: 'people' }); items.push({ k: city[i], c: 'city' }); }
-  var animated = { 'samsonite-lost-and-found': 1 };
-  var tracks = { people: $('#strip-people .strip-track'), city: $('#strip-city .strip-track') };
-  var tiles = [], visible = [];
-  /* lightbox order: row one (people), then row two (city) */
-  var ordered = items.filter(function (x) { return x.c === 'people'; }).concat(items.filter(function (x) { return x.c === 'city'; }));
-  ordered.forEach(function (it, n) {
+  var deck = $('#deck'), reel = $('#reel'), tiles = [], visible = [], cards = [];
+  items.forEach(function (it, n) {
     var b = document.createElement('button');
-    b.className = 'tile'; b.type = 'button'; b.dataset.c = it.c; b.dataset.n = n;
+    b.className = 'card'; b.type = 'button'; b.dataset.c = it.c; b.dataset.n = n;
     b.setAttribute('aria-label', 'Open reference frame ' + (n + 1));
-    var label = (it.c === 'people' ? 'People' : 'City') + ' reference frame ' + (n + 1);
-    if (animated[it.k]) {
-      b.innerHTML = '<video muted loop playsinline preload="none" poster="img/' + it.k + '.jpg" data-src="media/' + it.k + '.mp4" aria-label="' + label + '"></video>';
-      watch(b.firstChild);
-    } else {
-      b.innerHTML = '<img src="img/' + it.k + '.jpg" alt="' + label + '">';
-      b.firstChild.addEventListener('load', function () { var im = this; b.style.aspectRatio = im.naturalWidth + ' / ' + im.naturalHeight; });
-    }
-    b.dataset.i = (n < 9 ? '0' : '') + (n + 1) + ' / ' + ordered.length;
-    tracks[it.c].appendChild(b);
-    tiles.push(b);
+    b.innerHTML = '<img src="img/' + it.k + '.jpg" alt="' + (it.c === 'people' ? 'People' : 'City') + ' reference frame ' + (n + 1) + '" decoding="async">';
+    b.dataset.i = (n < 9 ? '0' : '') + (n + 1) + ' / ' + items.length;
+    deck.appendChild(b); cards.push(b); tiles.push(b);
   });
   visible = tiles;
-  items = ordered;
-
-  /* the two rows drift in opposite directions as the section passes through the screen */
-  var strips = [{ el: $('#strip-people'), dir: -1 }, { el: $('#strip-city'), dir: 1 }];
-  var driftStrips = function () {
-    var vh = window.innerHeight, vw = window.innerWidth;
-    strips.forEach(function (s) {
-      var r = s.el.getBoundingClientRect(), tr = s.el.firstElementChild.nextElementSibling;
-      if (r.bottom < -50 || r.top > vh + 50) return;
-      var p = clamp((vh - r.top) / (vh + r.height), 0, 1), over = Math.max(0, tr.scrollWidth - vw);
-      var x = s.dir < 0 ? -p * over : -(1 - p) * over;
-      tr.style.transform = 'translate3d(' + x + 'px,0,0)';
+  var STEP = 9; /* vh of scroll per frame */
+  var sizeReel = function () { reel.style.setProperty('--n', items.length); reel.style.setProperty('--step', STEP + 'vh'); };
+  sizeReel();
+  var rN = $('#reelN'), rC = $('#reelC'), rB = $('#reelBar'), lastIdx = -1;
+  var dealCards = function () {
+    if (reduce) return;
+    var r = reel.getBoundingClientRect(), vh = window.innerHeight;
+    if (r.bottom < -50 || r.top > vh + 50) return;
+    var total = reel.offsetHeight - vh, f = clamp(-r.top / total, 0, 1) * (items.length - 1) + 0;
+    var idx = Math.round(f);
+    cards.forEach(function (c, i) {
+      var d = i - f, s = clamp((f - i - .3) / .7, 0, 1), tx = 0, ty = 0, rot = 0, sc = 1, op = 1;
+      if (d > 0) { var k = Math.min(d, 3); sc = 1 - k * .045; ty = k * 16; rot = (i % 2 ? 1 : -1) * k * 2.2; op = d > 3.2 ? 0 : 1; }
+      else { var e = s * s * (3 - 2 * s); tx = (i % 2 ? 1 : -1) * e * 120; rot = (i % 2 ? 1 : -1) * e * 14; ty = -e * 8; op = s >= 1 ? 0 : 1; sc = 1; }
+      c.style.transform = 'translate3d(calc(-50% + ' + tx + 'vw), calc(-50% + ' + ty + 'px), 0) rotate(' + rot + 'deg) scale(' + sc + ')';
+      c.style.opacity = op; c.style.zIndex = 100 - i; c.style.pointerEvents = (i === idx) ? 'auto' : 'none';
     });
+    if (idx !== lastIdx) { lastIdx = idx; rN.textContent = cards[idx].dataset.i; rC.textContent = cards[idx].dataset.c === 'people' ? 'PEOPLE' : 'CITY'; }
+    rB.style.transform = 'scaleX(' + (f / (items.length - 1)) + ')';
   };
-  window.__driftStrips = driftStrips;
+  window.__driftStrips = dealCards;
+  dealCards();
 
   var lb = $('#lb'), lbImg = $('#lbImg'), lbC = $('#lbC'), cur = 0;
   var show = function (i) {
@@ -262,7 +257,7 @@
   var openLb = function (i) { show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; $('.lb-x').focus(); };
   var closeLb = function () { lb.hidden = true; document.body.style.overflow = ''; };
   $('#wall').addEventListener('click', function (e) {
-    var t = e.target.closest('.tile'); if (!t) return;
+    var t = e.target.closest('.card'); if (!t) return;
     openLb(visible.indexOf(t));
   });
   $('.lb-x').addEventListener('click', closeLb);
