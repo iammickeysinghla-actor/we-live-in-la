@@ -106,7 +106,20 @@
   var handCards = $$('.hand', track);
   var pinned = function () { return !reduce; };
 
+  /* phones: shrink a quote line only if the font is wider than the screen */
+  var tw = function (el) { var rg = document.createRange(); rg.selectNodeContents(el); return rg.getBoundingClientRect().width; };
+  var fitQuote = function () {
+    ['ql', 'qr'].forEach(function (id) {
+      var e = document.getElementById(id); if (!e) return;
+      e.style.fontSize = '';
+      if (window.innerWidth > 1000) return;
+      var w = tw(e), max = window.innerWidth - 32;
+      if (w > max) e.style.fontSize = (parseFloat(getComputedStyle(e).fontSize) * max / w) + 'px';
+    });
+  };
+
   var layout = function () {
+    fitQuote();
     if (!pinned()) { track.style.transform = ''; return; }
     var W = track.scrollWidth;
     line.style.width = W + 'px';
@@ -171,10 +184,18 @@
     fill.style.width = (f * 100).toFixed(2) + '%';
 
     /* quote lines slide in opposite directions */
-    var q = $('#quote'), qr = q.getBoundingClientRect();
+    var q = $('#quote'), qr = q.getBoundingClientRect(), ql = $('#ql'), qrt = $('#qr');
     var qp = clamp((vh - qr.top) / (vh + qr.height), 0, 1), vw2 = window.innerWidth;
-    $('#ql').style.transform = 'translate3d(' + ((.12 - qp * .3) * vw2) + 'px,0,0)';
-    $('#qr').style.transform = 'translate3d(' + ((-.22 + qp * .3) * vw2) + 'px,0,0)';
+    if (vw2 <= 1000) {
+      /* phones: slide across only the free space, so neither line is ever cut off */
+      var pad = 16;
+      var f1 = Math.max(0, vw2 - tw(ql) - pad * 2), f2 = Math.max(0, vw2 - tw(qrt) - pad * 2);
+      ql.style.transform = 'translate3d(' + (pad + f1 * (1 - qp)) + 'px,0,0)';
+      qrt.style.transform = 'translate3d(' + (-pad - f2 * (1 - qp)) + 'px,0,0)';
+    } else {
+      ql.style.transform = 'translate3d(' + ((.12 - qp * .3) * vw2) + 'px,0,0)';
+      qrt.style.transform = 'translate3d(' + ((-.22 + qp * .3) * vw2) + 'px,0,0)';
+    }
   };
 
   var ticking = false;
@@ -183,6 +204,7 @@
   window.addEventListener('resize', function () { layout(); onScroll(); });
   window.addEventListener('load', function () { layout(); frame(); });
   layout(); frame();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layout(); frame(); });
 
   /* ---------- reference wall + lightbox ---------- */
   var people = ['brian-de-palma-dressed-to-kill', 'crown-royal-the-game-day-match', 'cory-finley-thoroughbreds', 'mc-self-comfort', 'david-freyne-dating-amber', 'samsonite-lost-and-found', 'shinedown-a-symptom-of-being-human', 'cali-y-el-dandee-la-estrategia', 'gbenga-komolafe-100-usda-certified-organic-homemade-tofu', 'tiziano-fioriti-people-de-los-angeles', 'adrian-garcia-bogliano-here-comes-the-devil', 'zappos-home-2'];

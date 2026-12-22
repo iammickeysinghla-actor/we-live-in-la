@@ -302,7 +302,7 @@ section{position:relative}
   .wall{padding:52px 0}.plan{padding:52px 0 36px}.plan h2{margin-bottom:28px}.ask{padding:30px 0 52px}
   .news{padding:52px 0}.close{padding:56px 0}.mid{height:60svh;min-height:380px}
   .team{grid-template-columns:1fr}.team b{font-size:42px}
-  .quote p{font-size:9.4vw}
+  .quote p{font-size:8vw}
   .bar-nav .pill{white-space:nowrap;padding:7px 10px;font-size:11px}
   .quote{height:70svh}
 }
@@ -314,4 +314,4 @@ html.rm .line,html.rm .bag{display:none}html.rm .hand{width:min(420px,100%);marg
 html.rm .reveal{opacity:1;transform:none}html.rm .news-title span,html.rm .news-city,html.rm .live{opacity:1;transform:none}
 
 /* shown only when the phone refuses to autoplay video */
-.tap-play{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:950;background:var(--lime);color:var(--bg);border:0;padding:12px 18px;font-family:var(--M);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.5);cursor:pointer}
+.tap-play{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);z-index:950;background:var(--lime);color:var(--bg);border:0;padding:12px 18px;font-family:var(--M);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.5);cursor:pointer}
