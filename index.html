@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>We Live in LA | a short film</title>
+<meta name="description" content="Over the course of a single day in LA, one bag of takeout passes from stranger to stranger, quietly linking three different lives. A short drama by Mickey Singh.">
+<meta property="og:title" content="We Live in LA | a short film">
+<meta property="og:description" content="One bag of takeout. Three handoffs. One LA day.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E1008">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- film grain, scratches, vignette -->
+<div class="fx fx-grain" aria-hidden="true"></div>
+<div class="fx fx-vig" aria-hidden="true"></div>
+
+<!-- ORDER TRACKER (top bar) -->
+<header class="bar" id="bar">
+  <a class="bar-mark" href="#top" aria-label="We Live in LA, back to top">WE LIVE <b>IN LA</b></a>
+  <div class="bar-status" aria-live="polite">
+    <span class="dot"></span><span class="lbl">ORDER #323</span><span class="sep">/</span><span class="stat" id="stat">PLACED</span>
+  </div>
+  <nav class="bar-nav" aria-label="Sections">
+    <a href="#film">Film</a><a href="#hands">Hands</a><a href="#statement">Statement</a><a href="#wall">Wall</a><a href="#ask">The ask</a><a class="pill" href="#close">Stay close</a>
+  </nav>
+  <div class="route" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    <div class="route-fill" id="routeFill"></div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero" data-stat="PLACED">
+  <img class="hero-bg" src="img/kzm-star.jpg" alt="A man in a dark jacket stands in a parking lot at night under a bright streetlight." fetchpriority="high">
+  <div class="hero-scrim"></div>
+  <div class="hero-inner">
+    <p class="kicker"><span class="tag">A short drama</span><span>About 10 minutes</span><span>SAG-AFTRA</span></p>
+    <h1 class="title" aria-label="We Live in LA">
+      <span class="t1" data-t="WE LIVE">WE LIVE</span>
+      <span class="t2"><span data-t="IN">IN</span> <em data-t="LA">LA</em></span>
+    </h1>
+    <p class="tag-line">One bag of takeout.<br>Three handoffs.<br>One LA day.</p>
+    <p class="by">Written and directed by Mickey Singh &nbsp;·&nbsp; a Sunset III film</p>
+  </div>
+
+  <aside class="receipt" id="receipt" aria-label="Receipt for order 323">
+    <span class="tape"></span>
+    <div class="rc-body">
+      <h2>WE LIVE IN LA</h2>
+      <p class="rc-sub">ORDER #323</p>
+      <dl>
+        <div><dt>DELIVER TO</dt><dd>APT 405</dd></div>
+      </dl>
+      <ul>
+        <li>1 ORANGE CHICKEN</li>
+        <li>1 FRIED RICE</li>
+      </ul>
+      <dl class="rc-tot">
+        <div><dt>TIP</dt><dd>$0.00</dd></div>
+        <div><dt>HANDS</dt><dd>3</dd></div>
+      </dl>
+      <p class="rc-foot">KEEP THE BAG MOVING</p>
+    </div>
+  </aside>
+
+  <a class="scrollcue" href="#film"><span>Follow the bag</span><i></i></a>
+</section>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-in">
+    <span>ORDER #323</span><span>1 ORANGE CHICKEN</span><span>1 FRIED RICE</span><span>APT 405</span><span class="r">TIP $0.00</span><span>HANDS 3</span><span>ONE LA DAY</span>
+    <span>ORDER #323</span><span>1 ORANGE CHICKEN</span><span>1 FRIED RICE</span><span>APT 405</span><span class="r">TIP $0.00</span><span>HANDS 3</span><span>ONE LA DAY</span>
+    <span>ORDER #323</span><span>1 ORANGE CHICKEN</span><span>1 FRIED RICE</span><span>APT 405</span><span class="r">TIP $0.00</span><span>HANDS 3</span><span>ONE LA DAY</span>
+    <span>ORDER #323</span><span>1 ORANGE CHICKEN</span><span>1 FRIED RICE</span><span>APT 405</span><span class="r">TIP $0.00</span><span>HANDS 3</span><span>ONE LA DAY</span>
+  </div>
+</div>
+
+<!-- ============ THE FILM ============ -->
+<section class="film" id="film" data-stat="PLACED">
+  <div class="wrap film-grid">
+    <div class="film-l">
+      <p class="eyebrow">The film</p>
+      <p class="logline reveal">Over the course of a single day in LA, one bag of takeout passes from <em>stranger</em> to <em>stranger</em>, quietly linking <em>three</em> different lives.</p>
+      <div class="prose reveal">
+        <p>A delivery driver at risk of losing his visa drops off dinner for a couple in the middle of a make-or-break conversation they can’t bring themselves to finish.</p>
+        <p>What they don’t eat ends up in a dumpster. Later, a man living on the street pulls it out and trades it to a stranger. By noon, the city brings all of them into the same moment.</p>
+      </div>
+    </div>
+    <ol class="status" aria-label="Order status">
+      <li><b>DELIVERED</b><span>Sid · night</span></li>
+      <li><b>OPENED</b><span>Ava and Jess · night</span></li>
+      <li class="bad"><b>THROWN OUT</b><span>Ava · morning</span></li>
+      <li><b>FOUND</b><span>Frank · the dumpster</span></li>
+      <li><b>TRADED</b><span>Frank to Tony · late morning</span></li>
+      <li><b>EATEN</b><span>Tony · a bus bench, late afternoon</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ HANDS (pinned horizontal route) ============ -->
+<section class="hands" id="hands">
+  <div class="hands-stage" id="stage">
+    <div class="hands-head">
+      <p class="eyebrow">The route · Order #323</p>
+      <p class="hint">keep scrolling</p>
+    </div>
+    <div class="track" id="track">
+      <svg class="line" id="line" aria-hidden="true"><line x1="0" y1="0" x2="100%" y2="0" /></svg>
+      <div class="bag" id="bag" aria-hidden="true">
+        <svg viewBox="0 0 120 150" width="120" height="150">
+          <path d="M38 40 C38 6 82 6 82 40" fill="none" stroke="#E9E6CF" stroke-width="5" stroke-linecap="round"/>
+          <path d="M16 38 H104 L112 140 Q112 146 106 146 H14 Q8 146 8 140 Z" fill="#C8B58C"/>
+          <path d="M16 38 H104 L106 58 H14 Z" fill="#B7A27A"/>
+          <rect x="34" y="78" width="52" height="34" fill="#E9E6CF" transform="rotate(-3 60 95)"/>
+          <text x="60" y="101" text-anchor="middle" font-family="Special Elite, monospace" font-size="16" fill="#0E1008" transform="rotate(-3 60 95)">#323</text>
+          <circle cx="92" cy="128" r="9" fill="#F2391C" opacity=".55"/>
+        </svg>
+      </div>
+
+      <article class="hand" data-name="sid">
+        <div class="frame"><video muted loop playsinline preload="none" poster="img/sid.jpg" data-src="media/sid.mp4" aria-label="Sid, a young man with dark curly hair and a red jacket, looks up and away under flickering light."></video><span class="tape a"></span><span class="tape b"></span></div>
+        <div class="who"><p class="n">Lead 01</p><h3>SID</h3><p class="role">Late 20s · Delivery driver · Mickey Singh</p><p class="v">International student. Headphones on, eyes down, a visa on the line.</p></div>
+      </article>
+
+      <div class="chit"><span class="no">Handoff 1</span><b>DELIVERED</b><span>Sid to Ava</span></div>
+
+      <article class="hand" data-name="ava">
+        <div class="frame"><video muted loop playsinline preload="none" poster="img/ava-gif.jpg" data-src="media/ava-gif.mp4" aria-label="Ava, a Black woman with long braids, looks toward the camera with a tired, steady gaze."></video><span class="tape a"></span><span class="tape b"></span></div>
+        <div class="who"><p class="n">Lead 02</p><h3>AVA</h3><p class="role">Early 30s · Police sergeant</p><p class="v">Brings the bag home to a conversation she isn’t ready to have.</p></div>
+      </article>
+
+      <div class="chit"><span class="no">Handoff 2</span><b>THROWN OUT</b><span>Ava to Frank</span></div>
+
+      <article class="hand" data-name="frank">
+        <div class="frame"><video muted loop playsinline preload="none" poster="img/frank-crop.jpg" data-src="media/frank-crop.mp4" aria-label="Frank, an old man with long white hair and a gray beard, looks down and to the side."></video><span class="tape a"></span><span class="tape b"></span></div>
+        <div class="who"><p class="n">Lead 03</p><h3>FRANK</h3><p class="role">50s · Lives on the street</p><p class="v">Finds the bag in a dumpster. The only one glad to see it.</p></div>
+      </article>
+
+      <div class="chit"><span class="no">Handoff 3</span><b>TRADED</b><span>Frank to Tony</span></div>
+
+      <article class="hand" data-name="tony">
+        <div class="frame"><video muted loop playsinline preload="none" poster="img/the-parrots-maldito.jpg" data-src="media/the-parrots-maldito.mp4" aria-label="Tony, a bearded man in a hooded jacket, tilts his head back with his eyes closed."></video><span class="tape a"></span><span class="tape b"></span></div>
+        <div class="who"><p class="n">Supporting · the last hand</p><h3>TONY</h3><p class="role">40s</p><p class="v">Jittery, hollow eyed. Ends the film alone on a bench.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SUPPORTING ============ -->
+<section class="support" id="support" data-stat="EATEN">
+  <div class="wrap">
+    <p class="eyebrow">Also in the room</p>
+    <div class="sup-grid">
+      <article class="sup reveal">
+        <div class="sup-img"><video muted loop playsinline preload="none" poster="img/b1n0-ferran-palau-bum-bum.jpg" data-src="media/b1n0-ferran-palau-bum-bum.mp4" aria-label="A woman sits on a sofa with her eyes lowered."></video></div>
+        <h3>JESS</h3><p class="role">Early 30s · Ava’s partner</p><p class="v">Wants the conversation. Ends up asleep on the couch.</p>
+      </article>
+      <article class="sup mom reveal">
+        <div class="sup-img wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <h3>MOM</h3><p class="role">Voice on the phone</p><p class="v">Calls Sid while he drives. She keeps saying come home.</p>
+      </article>
+      <article class="sup note reveal">
+        <p class="role">Sid’s headphones</p>
+        <p class="big">A bouncy song plays in his ears. When he takes them off, it cuts, and the street is just the street.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUOTE ============ -->
+<section class="quote" id="quote" data-stat="EATEN">
+  <video class="q-bg" muted loop playsinline preload="none" poster="img/anderson-wright-every-nite-is-emo-nite.jpg" data-src="media/anderson-wright-every-nite-is-emo-nite.mp4" aria-hidden="true"></video>
+  <div class="q-scrim"></div>
+  <p class="q-l" id="ql">TECHNICALLY SURROUNDED.</p>
+  <p class="q-r" id="qr">SOMEHOW MILES APART.</p>
+</section>
+
+<!-- ============ DIRECTOR'S STATEMENT ============ -->
+<section class="statement" id="statement" data-stat="LOOK UP">
+  <div class="wrap st-grid">
+    <div class="st-l">
+      <p class="eyebrow">Director’s statement</p>
+      <h2>WHY THIS<br>FILM</h2>
+      <p class="sig">Mickey Singh<br><span>Writer, director, and Sid</span></p>
+    </div>
+    <div class="st-r prose">
+      <p class="reveal">In March 2025, international students all over the country started losing their visas just for showing up to protests they thought were protected by the First Amendment. I moved here from India back in 2015, so reading about it hit close to home. I kept wondering what I’d do if that were me, and even living in a massive city, I felt completely alone with it.</p>
+      <p class="reveal">It got me thinking about why it’s so easy to feel isolated here. Maybe it’s just the way big cities work. In places like Seattle, San Francisco, New York, or LA, we’re technically surrounded by people, yet somehow miles apart. We live on our phones, and dinner shows up at the front door without us ever seeing the person who dropped it off.</p>
+      <p class="reveal">That’s where these characters came from. The story follows Sid as he drops off a food order to Ava and Jess, and whatever’s left ends up passed along to Frank, and then Tony. The only thing tying them together is this one bag of takeout moving from hand to hand, never staying with anyone for very long.</p>
+      <p class="reveal">I want to shoot it close and a little rough, mostly handheld, so it feels like you’re right there standing beside them. This isn’t a movie hating on LA, or any of the cities I’ve lived in. I actually love them. I just wanted to capture that weird, quiet feeling of living in a huge place, and maybe nudge you to actually connect with the people right in front of you.</p>
+      <p class="lookup reveal">Look up at the next person you walk past.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TONE ============ -->
+<section class="tone" id="tone" data-stat="LOOK UP">
+  <div class="wrap">
+    <p class="eyebrow">Tone and look</p>
+    <div class="words"><span>Lonely.</span><span>Grungy.</span><span>Restrained.</span></div>
+    <div class="tone-grid">
+      <div class="reveal"><p class="role">Reference</p><p>Uncut Gems: the grain and the sick fluorescent color. Not the pace.</p></div>
+      <div class="reveal"><p class="role">Camera</p><p>Handheld, close, patient.</p></div>
+      <div class="reveal"><p class="role">Sound</p><p>One rap song to open, one to close, sound design in between.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REFERENCE WALL ============ -->
+<section class="wall" id="wall" data-stat="LOOK UP">
+  <div class="wrap">
+    <div class="wall-head">
+      <div>
+        <p class="eyebrow">Reference wall</p>
+        <h2>THE LOOK, FRAME BY FRAME</h2>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Filter the wall">
+        <button role="tab" aria-selected="true" data-f="all">All</button>
+        <button role="tab" aria-selected="false" data-f="people">People</button>
+        <button role="tab" aria-selected="false" data-f="city">City</button>
+      </div>
+    </div>
+    <p class="wall-note">Visual reference only. These frames come from third party films, commercials and music videos. They are not from this film and are not scouted locations.</p>
+    <div class="masonry" id="masonry"></div>
+  </div>
+</section>
+
+<!-- ============ PRODUCTION ============ -->
+<section class="plan" id="plan" data-stat="LOOK UP">
+  <div class="wrap">
+    <p class="eyebrow">The plan</p>
+    <h2>ONE WEEKEND.<br>A SMALL CREW.</h2>
+    <div class="tickets">
+      <article class="ticket reveal"><span class="tape"></span><p class="role">Day one · Saturday</p><h3>INTERIORS AND DAY</h3><ul><li>Apartment (night and morning looks)</li><li>Dumpster alcove</li><li>Sidewalk and corner</li><li>Bus bench (golden hour)</li><li>News segment (simple set)</li></ul></article>
+      <article class="ticket reveal"><span class="tape"></span><p class="role">Day two · Sunday</p><h3>NIGHT AND THE CAR</h3><ul><li>Sid’s walk (street at night)</li><li>Parking lot (flickering fluorescent)</li><li>Car interiors (driving and parked)</li><li>Apartment exterior</li></ul></article>
+      <article class="ticket reveal"><span class="tape"></span><p class="role">Pickup</p><h3>THE SKYLINE</h3><ul><li>Opening plate: city and freeways at night, shot or sourced separately</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE ASK ============ -->
+<section class="ask" id="ask" data-stat="LOOK UP">
+  <div class="wrap ask-grid">
+    <div class="ask-l">
+      <p class="eyebrow">The ask</p>
+      <p class="five" id="five" data-to="5000">$5K</p>
+      <p class="prose">To shoot in one weekend. We’re also looking for a line producer and a director of photography.</p>
+      <p class="union"><b>SAG-AFTRA</b> Micro-Budget Agreement. A union cast, in a film made lean enough to finish in one weekend.</p>
+    </div>
+    <div class="ask-m">
+      <div class="paper reveal" id="budget">
+        <span class="tape"></span>
+        <h3>WE LIVE IN LA</h3>
+        <p class="rc-sub">ORDER #323 · BUDGET · DRAFT</p>
+        <table>
+          <tr><td>Cast</td><td>$1,500.00</td></tr>
+          <tr><td>Camera and lighting</td><td>$900.00</td></tr>
+          <tr><td>Post production</td><td>$700.00</td></tr>
+          <tr><td>Locations, permits</td><td>$600.00</td></tr>
+          <tr><td>Meals, transport</td><td>$550.00</td></tr>
+          <tr><td>Insurance and legal</td><td>$400.00</td></tr>
+          <tr><td>Sound</td><td>$350.00</td></tr>
+          <tr><td>Tip</td><td>$0.00</td></tr>
+        </table>
+        <p class="total"><span>TOTAL</span><b>$5,000</b></p>
+      </div>
+    </div>
+    <div class="ask-r">
+      <p class="eyebrow">Team</p>
+      <ul class="team">
+        <li><span class="role">Writer, director and Sid</span><b>Mickey Singh</b><i>Sunset III Films</i></li>
+        <li><span class="role">Producers</span><b>Charlie Albalad</b><b>Mickey Singh</b></li>
+        <li class="open"><span class="role">Line producer</span><b>Open</b></li>
+        <li class="open"><span class="role">Director of photography</span><b>Open</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE LAST FRAME ============ -->
+<section class="news" id="news" data-stat="LOOK UP">
+  <div class="news-in">
+    <p class="role">The last frame</p>
+    <div class="news-set">
+      <span class="live"><i></i> LOCAL NEWS</span>
+      <div class="news-title" id="newsTitle" aria-label="We Live in LA"><span>WE LIVE</span><span>IN LA</span></div>
+      <p class="news-city">LOS ANGELES</p>
+    </div>
+    <p class="news-note">The film ends on a local news segment, on a channel called We Live in LA. The title lands last.</p>
+  </div>
+</section>
+
+<!-- ============ STAY CLOSE ============ -->
+<section class="close" id="close" data-stat="LOOK UP">
+  <div class="wrap close-grid">
+    <div>
+      <p class="eyebrow">Stay close</p>
+      <h2>WANT TO FOLLOW<br>THE BAG?</h2>
+      <p class="prose">Tell us where to send news about the shoot, the screenings, and where to watch.</p>
+    </div>
+    <form class="signup" id="signup" action="mailto:iammickeysingh.la@gmail.com" method="post" enctype="text/plain">
+      <label for="em">Your email</label>
+      <div class="row"><input id="em" name="email" type="email" required placeholder="you@email.com" autocomplete="email"><button type="submit">Notify me</button></div>
+      <p class="fine">This opens your email app with the message ready to send.</p>
+      <p class="links"><a href="mailto:iammickeysingh.la@gmail.com">iammickeysingh.la@gmail.com</a><a href="https://iammickeysingh.com" rel="noopener">iammickeysingh.com</a><a href="https://www.instagram.com/its.mickeysingh" rel="noopener">Instagram</a><a href="https://www.imdb.com/name/nm12288923/" rel="noopener">IMDb</a></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p><b>We Live in LA</b> &nbsp;·&nbsp; a Sunset III film &nbsp;·&nbsp; All rights reserved</p>
+  <p class="mini">Reference frames are from third party films, commercials and music videos and are shown for visual reference only.</p>
+</footer>
+
+<!-- mid credit -->
+<section class="mid" id="mid" aria-label="Mid-credit scene">
+  <video muted loop playsinline preload="none" poster="img/the-parrots-maldito.jpg" data-src="media/the-parrots-maldito.mp4" aria-hidden="true"></video>
+  <p class="mid-t"><span>Mid-credit</span> Tony. A bus bench. Late afternoon.</p>
+</section>
+
+<!-- lightbox -->
+<div class="lb" id="lb" hidden>
+  <button class="lb-x" aria-label="Close">Close</button>
+  <button class="lb-p" aria-label="Previous">Prev</button>
+  <img id="lbImg" alt="">
+  <button class="lb-n" aria-label="Next">Next</button>
+  <p class="lb-c" id="lbC">01 / 24</p>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>

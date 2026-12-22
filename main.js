@@ -1,0 +1,201 @@
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var narrow = function () { return window.innerWidth <= 1000; };
+
+  /* ---------- lazy videos: load near view, play only when visible ---------- */
+  var vids = $$('video[data-src]');
+  var vio = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) {
+        if (!v.src) { v.src = v.dataset.src; v.load(); }
+        if (!reduce) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      } else if (v.src) { v.pause(); }
+    });
+  }, { rootMargin: '300px 0px' });
+  vids.forEach(function (v) { vio.observe(v); });
+
+  /* ---------- reveal on scroll ---------- */
+  var rio = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); rio.unobserve(e.target); } });
+  }, { threshold: .15 });
+  $$('.reveal').forEach(function (el) { rio.observe(el); });
+
+  /* status list lights up in order */
+  var sio = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); } });
+  }, { rootMargin: '0px 0px -30% 0px' });
+  $$('.status li').forEach(function (li) { sio.observe(li); });
+
+  /* news sting, mid credit */
+  var once = function (el, fn) {
+    if (!el) return;
+    var o = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { el.classList.add('in'); if (fn) fn(); o.disconnect(); }
+    }, { threshold: .35 });
+    o.observe(el);
+  };
+  once($('#news'));
+  once($('#mid'));
+
+  /* $5K count up */
+  once($('#ask'), function () {
+    var f = $('#five'); if (!f || reduce) return;
+    var t0 = performance.now(), to = 5;
+    (function step(t) {
+      var k = clamp((t - t0) / 1100, 0, 1), n = Math.round(to * (1 - Math.pow(1 - k, 3)));
+      f.textContent = '$' + n + 'K';
+      if (k < 1) requestAnimationFrame(step);
+    })(t0);
+  });
+
+  /* ---------- order tracker ---------- */
+  var stat = $('#stat'), statBox = $('.bar-status'), fill = $('#routeFill');
+  var setStat = function (s) {
+    if (stat.textContent === s) return;
+    stat.textContent = s;
+    statBox.classList.toggle('bad', s === 'THROWN OUT');
+  };
+  var hands = $('#hands'), stage = $('#stage'), track = $('#track'), bag = $('#bag'), line = $('#line');
+  var tagged = $$('[data-stat]');
+  var handSteps = [[0, 'DELIVERED'], [.22, 'OPENED'], [.4, 'THROWN OUT'], [.56, 'FOUND'], [.74, 'TRADED'], [.92, 'EATEN']];
+  var handCards = $$('.hand', track);
+  var pinned = function () { return !reduce && !narrow(); };
+
+  var layout = function () {
+    if (!pinned()) { track.style.transform = ''; return; }
+    var W = track.scrollWidth;
+    line.style.width = W + 'px';
+    line.querySelector('line').setAttribute('x2', W);
+  };
+
+  var frame = function () {
+    var vh = window.innerHeight, y = window.scrollY;
+    var hr = hands.getBoundingClientRect();
+    var top = hr.top + y, total = hands.offsetHeight - vh;
+    var p = clamp((y - top) / total, 0, 1);
+    var inHands = hr.top < vh * .5 && hr.bottom > vh * .5;
+
+    if (pinned()) {
+      var W = track.scrollWidth, vw = window.innerWidth;
+      track.style.transform = 'translate3d(' + (-p * (W - vw)) + 'px,0,0)';
+      var bw = 120;
+      var bx = p * (W - bw - 160) + 40;
+      bag.style.transform = 'translate3d(' + bx + 'px,' + (Math.sin(p * 40) * 6) + 'px,0) rotate(' + (Math.sin(p * 30) * 5) + 'deg)';
+    }
+
+    /* status chip */
+    var s = 'PLACED';
+    if (hr.top < vh * .5 && hr.bottom > vh * .5 && pinned()) {
+      for (var i = 0; i < handSteps.length; i++) if (p >= handSteps[i][0]) s = handSteps[i][1];
+    } else if (inHands) {
+      /* stacked layout: use the card nearest the middle */
+      var best = 0, bd = 1e9;
+      handCards.forEach(function (c, i) {
+        var r = c.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - vh / 2);
+        if (d < bd) { bd = d; best = i; }
+      });
+      s = ['DELIVERED', 'THROWN OUT', 'FOUND', 'EATEN'][best];
+    } else if (hr.top >= vh * .5) {
+      s = 'PLACED';
+      for (var j = 0; j < tagged.length; j++) {
+        var tr = tagged[j].getBoundingClientRect();
+        if (tr.top < vh * .45 && tr.bottom > vh * .45 && tagged[j].offsetTop < hands.offsetTop) s = tagged[j].dataset.stat;
+      }
+    } else {
+      s = 'EATEN';
+      for (var k = 0; k < tagged.length; k++) {
+        var r2 = tagged[k].getBoundingClientRect();
+        if (r2.top < vh * .45 && tagged[k].offsetTop > hands.offsetTop) s = tagged[k].dataset.stat;
+      }
+    }
+    setStat(s);
+
+    /* route fill: grows through the hands, then stays full */
+    var f = hr.top > vh ? 0 : (hr.bottom < vh * .5 ? 1 : p);
+    fill.style.width = (f * 100).toFixed(2) + '%';
+
+    /* quote lines slide in opposite directions */
+    var q = $('#quote'), qr = q.getBoundingClientRect();
+    var qp = clamp((vh - qr.top) / (vh + qr.height), 0, 1), vw2 = window.innerWidth;
+    $('#ql').style.transform = 'translate3d(' + ((.12 - qp * .3) * vw2) + 'px,0,0)';
+    $('#qr').style.transform = 'translate3d(' + ((-.22 + qp * .3) * vw2) + 'px,0,0)';
+  };
+
+  var ticking = false;
+  var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; frame(); }); } };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { layout(); onScroll(); });
+  window.addEventListener('load', function () { layout(); frame(); });
+  layout(); frame();
+
+  /* ---------- reference wall + lightbox ---------- */
+  var people = ['brian-de-palma-dressed-to-kill', 'crown-royal-the-game-day-match', 'cory-finley-thoroughbreds', 'mc-self-comfort', 'david-freyne-dating-amber', 'samsonite-lost-and-found', 'shinedown-a-symptom-of-being-human', 'cali-y-el-dandee-la-estrategia', 'gbenga-komolafe-100-usda-certified-organic-homemade-tofu', 'tiziano-fioriti-people-de-los-angeles', 'adrian-garcia-bogliano-here-comes-the-devil', 'zappos-home-2'];
+  var city = ['selena-gomez-sunset-blvd', 'hyundai-live-loud', 'kzm-star', 'rwe-intelligent-energy', 'gregg-araki-white-bird-in-a-blizzard', 'united-way-hidden-poverty', 'nike-tiempo-legend-6', 'mcdonald-s-you-do-know-where', 'land-rover-above-and-beyond', 'uber-heres-to-hustle', 'renault-kwid', 'mina-shum-double-happiness-1994'];
+  var items = [];
+  /* interleave so the wall mixes faces and streets */
+  for (var i = 0; i < 12; i++) { items.push({ k: people[i], c: 'people' }); items.push({ k: city[i], c: 'city' }); }
+  var animated = { 'samsonite-lost-and-found': 1 };
+  var mas = $('#masonry');
+  items.forEach(function (it, n) {
+    var b = document.createElement('button');
+    b.className = 'tile'; b.type = 'button'; b.dataset.c = it.c; b.dataset.n = n;
+    b.setAttribute('aria-label', 'Open reference frame ' + (n + 1));
+    var label = (it.c === 'people' ? 'People' : 'City') + ' reference frame ' + (n + 1);
+    if (animated[it.k]) {
+      b.innerHTML = '<video muted loop playsinline preload="none" poster="img/' + it.k + '.jpg" data-src="media/' + it.k + '.mp4" aria-label="' + label + '"></video>';
+      vio.observe(b.firstChild);
+    } else {
+      b.innerHTML = '<img loading="lazy" src="img/' + it.k + '.jpg" alt="' + label + '">';
+    }
+    mas.appendChild(b);
+  });
+  var tiles = $$('.tile', mas);
+  var refresh = function () { tiles.forEach(function (t, i) { t.dataset.i = ''; }); var v = tiles.filter(function (t) { return !t.classList.contains('gone'); }); v.forEach(function (t, i) { t.dataset.i = (i < 9 ? '0' : '') + (i + 1) + ' / ' + v.length; }); return v; };
+  var visible = refresh();
+  $$('.tabs button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      $$('.tabs button').forEach(function (b) { b.setAttribute('aria-selected', b === btn ? 'true' : 'false'); });
+      var f = btn.dataset.f;
+      tiles.forEach(function (t) { t.classList.toggle('gone', f !== 'all' && t.dataset.c !== f); });
+      visible = refresh();
+    });
+  });
+
+  var lb = $('#lb'), lbImg = $('#lbImg'), lbC = $('#lbC'), cur = 0;
+  var show = function (i) {
+    cur = (i + visible.length) % visible.length;
+    var t = visible[cur], n = +t.dataset.n, k = items[n].k;
+    lbImg.src = 'img/' + k + '.jpg';
+    lbImg.alt = t.firstChild.getAttribute('alt') || t.firstChild.getAttribute('aria-label') || 'Reference frame';
+    lbC.textContent = t.dataset.i;
+  };
+  var openLb = function (i) { show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; $('.lb-x').focus(); };
+  var closeLb = function () { lb.hidden = true; document.body.style.overflow = ''; };
+  mas.addEventListener('click', function (e) {
+    var t = e.target.closest('.tile'); if (!t) return;
+    openLb(visible.indexOf(t));
+  });
+  $('.lb-x').addEventListener('click', closeLb);
+  $('.lb-p').addEventListener('click', function () { show(cur - 1); });
+  $('.lb-n').addEventListener('click', function () { show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  /* ---------- sign-up: opens the visitor's mail app ---------- */
+  $('#signup').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var em = $('#em').value.trim(); if (!em) return;
+    var body = 'Please add me to the list for We Live in LA.\n\nMy email: ' + em;
+    window.location.href = 'mailto:iammickeysingh.la@gmail.com?subject=' + encodeURIComponent('Stay close: We Live in LA') + '&body=' + encodeURIComponent(body);
+  });
+})();
