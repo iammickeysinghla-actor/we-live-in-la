@@ -4,20 +4,51 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var narrow = function () { return window.innerWidth <= 1000; };
 
   /* ---------- lazy videos: load near view, play only when visible ---------- */
-  var vids = $$('video[data-src]');
+  var live = [];            /* videos near the viewport right now */
+  var blocked = false;      /* the browser refused autoplay (iPhone Low Power Mode, data saver) */
+  var tap = document.createElement('button');
+  tap.type = 'button'; tap.className = 'tap-play'; tap.hidden = true;
+  tap.textContent = '\u25B6  Tap to play footage';
+  document.body.appendChild(tap);
+  var setBlocked = function (b) { blocked = b; tap.hidden = !b; };
+
+  var tryPlay = function (v) {
+    /* iOS only autoplays when muted + inline are set as properties as well as attributes */
+    v.muted = true; v.defaultMuted = true; v.playsInline = true;
+    v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+    var p;
+    try { p = v.play(); } catch (err) {}
+    if (p && p.then) {
+      p.then(function () { if (blocked) setBlocked(false); }, function (err) {
+        if (err && err.name === 'NotAllowedError') setBlocked(true);
+      });
+    }
+  };
+  var retry = function () { if (blocked) live.forEach(tryPlay); };
+  tap.addEventListener('click', retry);
+  document.addEventListener('touchend', retry, { passive: true });
+  document.addEventListener('click', retry);
+
   var vio = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
-      var v = e.target;
+      var v = e.target, i = live.indexOf(v);
       if (e.isIntersecting) {
-        if (!v.src) { v.src = v.dataset.src; v.load(); }
-        if (!reduce) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-      } else if (v.src) { v.pause(); }
+        if (!v.getAttribute('src')) { v.src = v.dataset.src; v.load(); }
+        if (i < 0) live.push(v);
+        tryPlay(v);
+      } else {
+        if (i > -1) live.splice(i, 1);
+        if (v.getAttribute('src')) v.pause();
+      }
     });
-  }, { rootMargin: '300px 0px' });
-  vids.forEach(function (v) { vio.observe(v); });
+  }, { rootMargin: '300px 500px' });   /* horizontal margin so the next card in the route is ready */
+  var watch = function (v) {
+    v.addEventListener('canplay', function () { if (live.indexOf(v) > -1 && v.paused) tryPlay(v); });
+    vio.observe(v);
+  };
+  $$('video[data-src]').forEach(watch);
 
   /* ---------- reveal on scroll ---------- */
   var rio = new IntersectionObserver(function (es) {
@@ -64,7 +95,7 @@
   var tagged = $$('[data-stat]');
   var handSteps = [[0, 'DELIVERED'], [.22, 'OPENED'], [.4, 'THROWN OUT'], [.56, 'FOUND'], [.74, 'TRADED'], [.92, 'EATEN']];
   var handCards = $$('.hand', track);
-  var pinned = function () { return !reduce && !narrow(); };
+  var pinned = function () { return !reduce; };
 
   var layout = function () {
     if (!pinned()) { track.style.transform = ''; return; }
@@ -83,8 +114,9 @@
     if (pinned()) {
       var W = track.scrollWidth, vw = window.innerWidth;
       track.style.transform = 'translate3d(' + (-p * (W - vw)) + 'px,0,0)';
-      var bw = 120;
-      var bx = p * (W - bw - 160) + 40;
+      var bw = bag.offsetWidth || 120, small = vw <= 1000;
+      var lm = small ? 20 : 40, rm = small ? 44 : 160;
+      var bx = p * (W - bw - rm) + lm;
       bag.style.transform = 'translate3d(' + bx + 'px,' + (Math.sin(p * 40) * 6) + 'px,0) rotate(' + (Math.sin(p * 30) * 5) + 'deg)';
     }
 
@@ -148,7 +180,7 @@
     var label = (it.c === 'people' ? 'People' : 'City') + ' reference frame ' + (n + 1);
     if (animated[it.k]) {
       b.innerHTML = '<video muted loop playsinline preload="none" poster="img/' + it.k + '.jpg" data-src="media/' + it.k + '.mp4" aria-label="' + label + '"></video>';
-      vio.observe(b.firstChild);
+      watch(b.firstChild);
     } else {
       b.innerHTML = '<img loading="lazy" src="img/' + it.k + '.jpg" alt="' + label + '">';
     }

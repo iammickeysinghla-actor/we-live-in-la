@@ -293,15 +293,21 @@ section{position:relative}
   .film-grid,.st-grid{gap:50px}.status,.st-l{position:static}
   .wrap{width:calc(100% - 40px)}
   .words span:nth-child(n){margin-left:0}
-  /* hands: stack, no pin */
-  .hands{height:auto;padding:90px 0}
-  .hands-stage{position:static;height:auto;display:block}
-  .hands-head{position:static;padding:0 20px;margin-bottom:30px}
-  .track{display:block;padding:0 20px;transform:none!important}
-  .line,.bag{display:none}
-  .hand{width:100%;margin-bottom:0}
-  .hand .frame{height:auto;aspect-ratio:4/5}
-  .chit{margin:14px auto 44px;transform:rotate(-2deg);width:min(280px,80%)}
+  /* hands: stay pinned on phones too, just sized down */
+  .hands{height:420vh}
+  .hands-head{left:20px;right:20px;top:calc(var(--bar) + 16px)}
+  .hands-head .eyebrow{font-size:11px;letter-spacing:.14em;white-space:nowrap}.hands-head .eyebrow::after{display:none}
+  .hint{font-size:10px;letter-spacing:.14em;white-space:nowrap}
+  .track{--h:min(50svh,98vw);padding:calc(var(--bar) + 64px) 10vw 0 10vw}
+  .line{top:calc(var(--bar) + 64px + var(--h) + 104px)}
+  .bag{top:calc(var(--bar) + 64px + var(--h) + 104px - 94px)}
+  .bag svg{width:76px;height:auto}
+  .hand .frame{box-shadow:0 20px 44px rgba(0,0,0,.6)}
+  .who{padding:0 18px 18px}
+  .who h3{font-size:clamp(60px,17vw,92px)}
+  .who .v{font-size:14px;max-width:26ch}
+  .chit{width:200px;margin:0 28px;margin-top:calc(var(--h) + 58px);padding:16px 18px 18px}
+  .chit b{font-size:32px}
   .quote p{font-size:9.4vw}
   .bar-nav .pill{white-space:nowrap;padding:7px 10px;font-size:11px}
   .quote{height:70svh}
@@ -313,3 +319,6 @@ section{position:relative}
   .line,.bag{display:none}.hand{width:min(420px,100%);margin:0 auto}.hand .frame{height:auto;aspect-ratio:4/5}.chit{margin:-18px auto 40px;transform:rotate(-2deg)}
   .reveal{opacity:1;transform:none}.news-title span,.news-city,.live{opacity:1;transform:none}
 }
+
+/* shown only when the phone refuses to autoplay video */
+.tap-play{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:950;background:var(--lime);color:var(--bg);border:0;padding:12px 18px;font-family:var(--M);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.5);cursor:pointer}
